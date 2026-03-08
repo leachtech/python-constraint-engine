@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: python-constraint-engine
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python src/main.py
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: python-constraint-db
+          property: connectionString
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: PORT
+        value: 10000
+      - key: MIN_STARS
+        value: 50
+      - key: RUN_ON_STARTUP
+        value: true
+      - key: CRON_SCHEDULE
+        value: "0 2 * * *"
+      - key: DEBUG
+        value: false
+healthCheckPath: /health
